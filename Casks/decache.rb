@@ -1,6 +1,6 @@
 # Homebrew cask for the Decache app. Copy into the tap (github.com/filipebatista/homebrew-tap,
 # Casks/decache.rb) and set `version` and `sha256` from the release notes on each release.
-# Installing it also installs the `decache` command-line tool (Formula/decache-cli.rb).
+# Installing it also installs the `decache` command-line tool (Casks/decache-cli.rb).
 cask "decache" do
   version "1.0.0-beta"
   sha256 "8fe26d78e3e56608a9f2eafa47817615053d1f33920880b02347981a66785d50"
@@ -10,7 +10,7 @@ cask "decache" do
   desc "Disk cleaner for Android, Kotlin Multiplatform and iOS developers"
   homepage "https://github.com/filipebatista/decache"
 
-  depends_on formula: "filipebatista/tap/decache-cli"
+  depends_on cask: "filipebatista/tap/decache-cli"
   depends_on macos: :sonoma
 
   app "Decache.app"
