@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Mac apps by Filipe Baptista, on Homebrew</title>
+  <meta name="description" content="Install Videosmith and Decache, two free and open source Mac apps, with one Homebrew command each.">
+  <meta property="og:title" content="Mac apps by Filipe Baptista, on Homebrew">
+  <meta property="og:description" content="Videosmith makes videos smaller. Decache frees the disk space developer tools leave behind.">
+  <meta property="og:url" content="https://filipebatista.github.io/homebrew-tap/">
+  <link rel="canonical" href="https://filipebatista.github.io/homebrew-tap/">
+  <link rel="icon" href="assets/tap.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Fonts are served with the site (SIL Open Font License, see assets/fonts). */
+    @font-face { font-family: "Schibsted Grotesk"; font-weight: 400 900; font-display: swap;
+      src: url(assets/fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2"); }
+    @font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap;
+      src: url(assets/fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2"); }
+    :root { --page: #EEF0F1; --ink: #1D2327; --ink-2: #536069; --rule: #CDD3D7; --accent: #2F55E0;
+      --sans: "Schibsted Grotesk", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace; }
+    @media (prefers-color-scheme: dark) { :root { --page: #14181B; --ink: #EEF0F1; --ink-2: #A3AFB7; --rule: #303940; --accent: #9DB2FF; } }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 400 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    code { font-family: var(--mono); font-size: .86em; overflow-wrap: anywhere; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 12px; }
+    .intro { padding: 72px 0 64px; }
+    h1 { font-weight: 800; font-size: clamp(38px, 5.4vw, 64px); line-height: 1.04; letter-spacing: -.035em; margin: 0 0 20px; max-width: 16ch; }
+    .intro p { font-size: 19px; color: var(--ink-2); max-width: 36em; margin: 0; }
+
+    /* one band per app, in the app's own colors */
+    .app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; border-radius: 28px; padding: 48px 0 48px 48px; margin-bottom: 28px; overflow: hidden; color: #fff; }
+    .videosmith { background: linear-gradient(125deg, #C93B52, #6B35D9 70%); }
+    .decache { background: linear-gradient(125deg, #1C2631, #3340C9 80%); }
+    .app h2 { display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 34px; letter-spacing: -.025em; line-height: 1.1; margin: 0 0 14px; }
+    .app h2 img { width: 52px; height: 52px; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255,255,255,.25); }
+    .decache h2 img { box-shadow: none; transform: scale(1.2); }
+    .app p { margin: 0 0 20px; max-width: 32em; }
+    .app .small { font-size: 15px; margin: 16px 0 0; }
+    .app a { color: #fff; }
+    .app a:focus-visible, .app button:focus-visible { outline-color: #fff; }
+    .window { align-self: end; margin-bottom: -48px; }
+    .window img { display: block; width: 118%; max-width: none; height: auto; border-radius: 14px 0 0 14px; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+
+    .cmd { position: relative; margin-bottom: 10px; }
+    pre { margin: 0; background: #12161A; box-shadow: 0 0 0 1px rgba(255,255,255,.12); color: #E6EAED; border-radius: 10px; padding: 13px 76px 13px 16px; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 13.5px/1.6 var(--mono); }
+    .copy { position: absolute; top: 8px; right: 8px; font: 600 13px var(--sans); color: #E6EAED; background: #36424B; border: 0; border-radius: 7px; padding: 6px 10px; cursor: pointer; }
+    .copy:hover { background: #475660; }
+
+    .help { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; padding: 64px 0 72px; }
+    .help h2 { font-weight: 800; font-size: 28px; letter-spacing: -.02em; line-height: 1.15; margin: 0 0 12px; }
+    .help p, .help li { color: var(--ink-2); }
+    .help p { margin: 0 0 14px; }
+    .help ol { margin: 0 0 14px; padding-left: 22px; }
+    footer { border-top: 1px solid var(--rule); padding: 32px 0 48px; color: var(--ink-2); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    @media (max-width: 880px) {
+      .intro { padding: 48px 0 40px; }
+      .app { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 32px 0 32px 24px; border-radius: 22px; }
+      .text { padding-right: 24px; }
+      .window { margin-bottom: -32px; }
+      .help { grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 40px 0 56px; }
+    }
+    @media (max-width: 520px) { body { font-size: 16px; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#apps">Skip to the apps</a>
+  <div class="wrap">
+    <header class="intro">
+      <h1>Two small Mac apps, one command each.</h1>
+      <p>Free and open source, by <a href="https://github.com/filipebatista">Filipe Baptista</a>. Copy a command, paste it in Terminal and <a href="https://brew.sh">Homebrew</a> does the rest.</p>
+    </header>
+    <main id="apps">
+      <section class="app videosmith">
+        <div class="text">
+          <h2><img src="assets/videosmith.svg" alt="">Videosmith</h2>
+          <p>Makes videos smaller. Drop in screen recordings, phone clips or whole folders and get compact MP4 files that play almost anywhere.</p>
+          <div class="cmd"><pre>brew install --cask filipebatista/tap/videosmith</pre></div>
+          <p class="small">Installs the app and the <code>videosmith</code> command. Needs macOS 12 or later.<br><a href="https://filipebatista.github.io/videosmith/">See Videosmith</a> · <a href="https://github.com/filipebatista/videosmith">Source</a></p>
+        </div>
+        <div class="window"><img src="assets/videosmith-window.png" width="1520" height="1264" alt="The Videosmith window with three converted videos and the space each one saved"></div>
+      </section>
+      <section class="app decache">
+        <div class="text">
+          <h2><img src="assets/decache.svg" alt="">Decache</h2>
+          <p>Gets back the gigabytes that Gradle, IDEs, Xcode, emulators and Docker leave behind. It shows what it found and removes only what you tick.</p>
+          <div class="cmd"><pre>brew install --cask filipebatista/tap/decache</pre></div>
+          <p class="small">Installs the app and the <code>decache</code> command. Needs macOS 14 or later. For the command alone, install <code>decache-cli</code> instead.<br><a href="https://filipebatista.github.io/decache/">See Decache</a> · <a href="https://github.com/filipebatista/decache">Source</a></p>
+        </div>
+        <div class="window"><img src="assets/decache-window.jpg" width="1276" height="890" loading="lazy" alt="The Decache window listing Android SDK components with a size and a safety rating for each"></div>
+      </section>
+
+      <div class="help">
+        <section>
+          <h2>If macOS blocks an app</h2>
+          <p>The apps aren't notarized by Apple, so macOS blocks each one the first time.</p>
+          <ol>
+            <li>Open the app and close the warning.</li>
+            <li>In System Settings, Privacy &amp; Security, scroll to the message about the app and click Open Anyway.</li>
+          </ol>
+          <p>Still blocked, or called damaged? Run this with the app's name. It only affects that app.</p>
+          <div class="cmd"><pre>xattr -dr com.apple.quarantine /Applications/Videosmith.app</pre></div>
+        </section>
+        <section>
+          <h2>Update or remove</h2>
+          <p>New versions arrive here with each release. To get the latest:</p>
+          <div class="cmd"><pre>brew update &amp;&amp; brew upgrade --cask videosmith</pre></div>
+          <p>To remove an app, with its settings:</p>
+          <div class="cmd"><pre>brew uninstall --zap --cask videosmith</pre></div>
+          <p>For Decache, use <code>decache</code> as the name.</p>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <span>By <a href="https://github.com/filipebatista">Filipe Baptista</a>. Both apps are under the Apache License 2.0.</span>
+      <span><a href="https://github.com/filipebatista/homebrew-tap">This tap on GitHub</a></span>
+    </footer>
+  </div>
+  <script>
+    // A Copy button on each command, where the browser allows it.
+    if (navigator.clipboard) document.querySelectorAll('.cmd').forEach(box => {
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'copy'; button.textContent = 'Copy';
+      button.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(box.querySelector('pre').textContent); button.textContent = 'Copied'; }
+        catch { button.textContent = 'Failed'; }
+        setTimeout(() => button.textContent = 'Copy', 1500);
+      });
+      box.append(button);
+    });
+  </script>
+</body>
+</html>
