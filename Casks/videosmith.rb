@@ -1,7 +1,7 @@
 # Updated by the release workflow of github.com/filipebatista/videosmith.
 cask "videosmith" do
-  version "1.2.0"
-  sha256 "d9e4df262c4435c1fec203e21eb5aed713c39850f95c4aed6303609cdf58bdc1"
+  version "1.2.1"
+  sha256 "9da7c6a5c6c2b686d290b9ea19295e66af3bf00050d326d9660648f2ab78eb5a"
 
   url "https://github.com/filipebatista/videosmith/releases/download/v#{version}/Videosmith-#{version}.dmg"
   name "Videosmith"
