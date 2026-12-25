@@ -1,10 +1,10 @@
 # Homebrew cask for the Decache app. Lives in github.com/filipebatista/homebrew-tap as
 # Casks/decache.rb; keep the two copies in step and set `version` and `sha256` from the release
 # notes on each release. Install: brew install --cask filipebatista/tap/decache
-# Installing it also installs the `decache` command-line tool (Formula/decache-cli.rb).
+# Installing it also installs the `decache` command-line tool (Casks/decache-cli.rb).
 cask "decache" do
-  version "1.1.0-beta"
-  sha256 "9523c0069395cfa796b4a88ab270a4b8c2186c1f6edf4c3a29c5b2db1ba54fa9"
+  version "1.1.1-beta"
+  sha256 "01d779fc2d69f22f531738fff2b3e2a3b6d0fd8c9261329c4cabc5e0bed5a2d7"
 
   url "https://github.com/filipebatista/decache/releases/download/v#{version}/Decache-#{version}.dmg"
   name "Decache"

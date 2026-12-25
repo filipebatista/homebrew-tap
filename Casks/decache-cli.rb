@@ -3,10 +3,10 @@
 # Casks/decache-cli.rb; keep the two copies in step and set `version` and `sha256` from the release
 # notes on each release. Install: brew install --cask filipebatista/tap/decache-cli
 cask "decache-cli" do
-  version "1.1.0-beta"
-  sha256 "3eb6a42be5460cd5390a75c99f91c0d3e7c596483d303a2c44e002f49f13be27"
+  version "1.1.1-beta"
+  sha256 "e6fb54699ec1c608a556f86c173793a02a643fdca63d9ab2e736967b5a5bc72b"
 
-  url "https://github.com/filipebatista/decache/releases/download/v1.1.0-beta/decache-1.1.0-beta-macos.zip"
+  url "https://github.com/filipebatista/decache/releases/download/v1.1.1-beta/decache-1.1.1-beta-macos.zip"
   name "Decache command-line tool"
   desc "Free disk space taken by Gradle, IDE, Kotlin/Native, Xcode and Docker leftovers"
   homepage "https://github.com/filipebatista/decache"
